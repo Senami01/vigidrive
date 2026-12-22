@@ -14,6 +14,7 @@ node_modules/
 
 # Dashboard
 dashboard/dist/
+dashboard/.vite/
 
 # Éditeur et système
 .vscode/
