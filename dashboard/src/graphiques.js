@@ -1,44 +1,75 @@
-import {
-  BarController,
-  BarElement,
-  CategoryScale,
-  Chart,
-  Filler,
-  LinearScale,
-  LineController,
-  LineElement,
-  PointElement,
-  Tooltip,
-} from 'chart.js';
+import { Chart, Filler, LinearScale, LineController, LineElement, PointElement, Tooltip } from 'chart.js';
 
-Chart.register(BarController, BarElement, CategoryScale, Filler, LinearScale, LineController, LineElement, PointElement, Tooltip);
+Chart.register(Filler, LinearScale, LineController, LineElement, PointElement, Tooltip);
 
-// Lit une couleur définie dans style.css
-export function couleur(nom) {
+// Lit une variable définie dans style.css
+export function css(nom) {
   return getComputedStyle(document.documentElement).getPropertyValue(`--${nom}`).trim();
 }
 
 export function stylesCommuns() {
-  Chart.defaults.font.family = couleur('police');
+  Chart.defaults.font.family = css('police');
   Chart.defaults.font.size = 12;
-  Chart.defaults.color = couleur('discret');
+  Chart.defaults.color = css('discret');
 }
 
-// Écrit un libellé au bout d'une ligne de seuil
-export const libelleSeuils = {
-  id: 'libelleSeuils',
-  afterDatasetsDraw(chart) {
-    const { ctx, chartArea } = chart;
-    chart.data.datasets.forEach((dataset, i) => {
-      if (!dataset.libelle || !chart.isDatasetVisible(i)) return;
-      const y = chart.scales.y.getPixelForValue(dataset.data[0]?.y ?? dataset.data[0]);
-      ctx.save();
-      ctx.font = `600 11px ${couleur('police')}`;
-      ctx.fillStyle = dataset.borderColor;
-      ctx.textAlign = 'right';
-      ctx.fillText(dataset.libelle, chartArea.right - 4, y - 6);
-      ctx.restore();
-    });
+export function transparent(hex, opacite) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${opacite})`;
+}
+
+// Bandes de couleur derrière la courbe : Vigilant / Attention / Pause conseillée
+export const zonesVigilance = {
+  id: 'zonesVigilance',
+  beforeDatasetsDraw(chart, _args, options) {
+    const { ctx, chartArea, scales } = chart;
+    const bandes = [
+      { de: options.seuilAttention, a: 100, couleur: css('vigilant'), nom: 'Vigilant' },
+      { de: options.seuilPause, a: options.seuilAttention, couleur: css('attention'), nom: 'Attention' },
+      { de: 0, a: options.seuilPause, couleur: css('pause'), nom: 'Pause conseillée' },
+    ];
+
+    ctx.save();
+    for (const bande of bandes) {
+      const haut = scales.y.getPixelForValue(bande.a);
+      const bas = scales.y.getPixelForValue(bande.de);
+      ctx.fillStyle = transparent(bande.couleur, 0.06);
+      ctx.fillRect(chartArea.left, haut, chartArea.width, bas - haut);
+
+      // Libellé à gauche : le trajet commence toujours à 100, la zone y est libre
+      ctx.fillStyle = transparent(bande.couleur, 0.95);
+      ctx.font = `700 11px ${css('police')}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(bande.nom.toUpperCase(), chartArea.left + 12, bas - 10);
+    }
+    ctx.restore();
+  },
+};
+
+// Trait vertical à chaque pause prise
+export const reperesPauses = {
+  id: 'reperesPauses',
+  afterDatasetsDraw(chart, _args, options) {
+    const { ctx, chartArea, scales } = chart;
+    ctx.save();
+    for (const minute of options.minutes ?? []) {
+      const x = scales.x.getPixelForValue(minute);
+      ctx.strokeStyle = css('encre');
+      ctx.globalAlpha = 0.55;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x, chartArea.top);
+      ctx.lineTo(x, chartArea.bottom);
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      ctx.setLineDash([]);
+      ctx.fillStyle = css('encre');
+      ctx.font = `700 11px ${css('police')}`;
+      ctx.textAlign = 'left';
+      ctx.fillText('PAUSE 15 MIN', x + 6, chartArea.top + 14);
+    }
+    ctx.restore();
   },
 };
 
