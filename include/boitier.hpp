@@ -4,8 +4,7 @@
 #include "menu.hpp"
 #include "reaction.hpp"
 #include "reglages.hpp"
-
-#include <string>
+#include "synchronisation.hpp"
 
 class Boitier {
 public:
@@ -16,6 +15,7 @@ private:
     Reglages reglages;
     Menu menu;
     TestReactionClavier testReaction;
+    Synchronisation synchro;
 
     void afficherTitre() const;
     bool autotest();
@@ -24,6 +24,6 @@ private:
     void lancerTestReaction();
     void afficherHistorique();
     void afficherAlertes();
-    void bientot(const std::string& fonction) const;
+    void synchroniser();
     void eteindre();
 };

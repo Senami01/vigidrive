@@ -57,15 +57,13 @@ void Boitier::demarrer() {
 }
 
 void Boitier::afficherTitre() const {
-    const string bord = Console::couleur(Couleur::Cyan);
     const int taille = 34;
 
-    cout << bord << "╔" << Console::repeter("═", taille) << "╗" << Console::reset() << "\n"
-         << bord << "║" << Console::reset() << "  " << Console::gras()
-         << Console::completer("VIGIDRIVE v1.0", taille - 2) << Console::reset() << bord << "║" << "\n"
-         << "║" << Console::reset() << "  " << Console::couleur(Couleur::Gris)
-         << Console::completer("Assistant anti-fatigue", taille - 2) << Console::reset() << bord << "║" << "\n"
-         << "╚" << Console::repeter("═", taille) << "╝" << Console::reset() << "\n\n";
+    cout << "╔" << Console::repeter("═", taille) << "╗" << "\n"
+         << "║  " << Console::gras() << Console::completer("VIGIDRIVE v1.0", taille - 2) << Console::reset() << "║\n"
+         << "║  " << Console::couleur(Couleur::Gris) << Console::completer("Assistant anti-fatigue", taille - 2)
+         << Console::reset() << "║\n"
+         << "╚" << Console::repeter("═", taille) << "╝" << "\n\n";
 }
 
 // Les capteurs sont simulés, le reste est vraiment vérifié
@@ -109,8 +107,7 @@ void Boitier::boucle() {
                 reglages.modifier();
                 reglages.sauvegarder(FICHIER_REGLAGES);
                 break;
-            case 6: bientot("Synchronisation"); break;
-            case 7: bientot("Export des données"); break;
+            case 6: synchroniser(); break;
             case 0:
                 eteindre();
                 return;
@@ -201,11 +198,32 @@ void Boitier::afficherAlertes() {
     attendreEntree();
 }
 
-void Boitier::bientot(const string& fonction) const {
+// Envoie les nouveaux trajets vers PostgreSQL puis met à jour le tableau de bord
+void Boitier::synchroniser() {
     Console::effacer();
-    cout << Console::gras() << fonction << Console::reset() << "\n"
-         << Console::couleur(Couleur::Gris) << "Cette fonction arrive dans la prochaine étape."
-         << Console::reset() << "\n";
+    cout << Console::gras() << "SYNCHRONISATION" << Console::reset() << "\n\n"
+         << "  Envoi vers la base centrale…" << flush;
+
+    ResultatSynchro resultat = synchro.synchroniser();
+    if (!resultat.reussi) {
+        cout << "\n\n  " << Console::couleur(Couleur::Rouge) << "Échec : " << resultat.erreur
+             << Console::reset() << "\n";
+        attendreEntree();
+        return;
+    }
+
+    cout << " " << Console::couleur(Couleur::Vert) << "OK" << Console::reset() << "\n"
+         << "  " << resultat.trajets << " trajet(s), " << resultat.lignes << " ligne(s) envoyée(s)\n\n"
+         << "  Mise à jour du tableau de bord…" << flush;
+
+    string erreur;
+    if (synchro.exporter(erreur))
+        cout << " " << Console::couleur(Couleur::Vert) << "OK" << Console::reset() << "\n"
+             << Console::couleur(Couleur::Gris) << "  Fichier dashboard/public/data.json à jour" << Console::reset()
+             << "\n";
+    else
+        cout << "\n  " << Console::couleur(Couleur::Rouge) << "Échec : " << erreur << Console::reset() << "\n";
+
     attendreEntree();
 }
 
