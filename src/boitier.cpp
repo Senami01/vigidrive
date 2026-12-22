@@ -57,13 +57,8 @@ void Boitier::demarrer() {
 }
 
 void Boitier::afficherTitre() const {
-    const int taille = 34;
-
-    cout << "╔" << Console::repeter("═", taille) << "╗" << "\n"
-         << "║  " << Console::gras() << Console::completer("VIGIDRIVE v1.0", taille - 2) << Console::reset() << "║\n"
-         << "║  " << Console::couleur(Couleur::Gris) << Console::completer("Assistant anti-fatigue", taille - 2)
-         << Console::reset() << "║\n"
-         << "╚" << Console::repeter("═", taille) << "╝" << "\n\n";
+    cout << Console::gras() << "VIGIDRIVE v1.0" << Console::reset() << "\n"
+         << Console::couleur(Couleur::Gris) << "Assistant anti-fatigue" << Console::reset() << "\n\n";
 }
 
 // Les capteurs sont simulés, le reste est vraiment vérifié
@@ -81,7 +76,8 @@ bool Boitier::autotest() {
     bool sqlite = filesystem::is_directory(DOSSIER_DONNEES)
                && base.ouvrir(FICHIER_BASE)
                && base.creerTables(FICHIER_SCHEMA);
-    ligneAutotest("Base SQLite", sqlite);
+    // La base est vérifiée sans être affichée, sauf en cas de problème
+    if (!sqlite) ligneAutotest("Base de données", false);
 
     // Barre de chargement
     for (int i = 0; i <= 20; ++i) {
