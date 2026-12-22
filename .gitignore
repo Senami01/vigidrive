@@ -1,0 +1,20 @@
+# Compilation C++
+build/
+*.o
+*.out
+
+# Base locale SQLite
+data/*.db
+data/*.db-journal
+
+# Node.js
+node_modules/
+.env
+
+# Dashboard
+dashboard/dist/
+
+# Éditeur et système
+.vscode/
+.idea/
+.DS_Store
