@@ -29,7 +29,8 @@ private:
     int minutesSansPause = 0;
     std::deque<bool> ecartsRecents;
     int dernierTempsReactionMs = 0;
-    Niveau niveauPrecedent = Niveau::Vigilant;
+    bool alerteAttentionDonnee = false;
+    bool alertePauseDonnee = false;
     bool pauseDemandee = false;
     int prochaineProposition = 0;
 

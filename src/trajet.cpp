@@ -119,16 +119,17 @@ void SessionTrajet::mesurerReaction() {
     Console::effacer();
 }
 
-// Une alerte n'est enregistrée qu'au changement d'état
+// Chaque alerte n'est enregistrée qu'une fois, jusqu'à la prochaine pause
 void SessionTrajet::verifierAlertes(int valeur) {
     Niveau niveau = score.niveau(valeur);
 
-    if (niveau != niveauPrecedent) {
-        if (niveau == Niveau::Attention && niveauPrecedent == Niveau::Vigilant)
-            alerter("attention", ScoreVigilance::message(niveau));
-        else if (niveau == Niveau::Pause)
-            alerter("pause", ScoreVigilance::message(niveau));
-        niveauPrecedent = niveau;
+    if (niveau == Niveau::Attention && !alerteAttentionDonnee) {
+        alerter("attention", ScoreVigilance::message(niveau));
+        alerteAttentionDonnee = true;
+    }
+    if (niveau == Niveau::Pause && !alertePauseDonnee) {
+        alerter("pause", ScoreVigilance::message(niveau));
+        alertePauseDonnee = true;
     }
 
     if (minutesSansPause == reglages.pauseMaxMinutes)
@@ -158,7 +159,8 @@ void SessionTrajet::proposerPause() {
         horloge += DUREE_PAUSE_MIN * 60;
         minutesSansPause = 0;
         ecartsRecents.clear();
-        niveauPrecedent = Niveau::Vigilant;
+        alerteAttentionDonnee = false;
+        alertePauseDonnee = false;
         prochaineProposition = 0;
     } else {
         alerter("pause_ignoree", "Pause ignorée");
