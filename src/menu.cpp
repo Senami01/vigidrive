@@ -9,12 +9,11 @@ void Menu::afficher() const {
         "3. Historique des trajets",
         "4. Alertes et pauses",
         "5. Réglages",
-        "6. Synchroniser (PostgreSQL)",
-        "7. Exporter les données",
-        Console::couleur(Couleur::Rouge) + "0. Éteindre" + Console::reset()
+        "6. Synchroniser",
+        "0. Éteindre"
     }, 34);
 }
 
 int Menu::lireChoix() const {
-    return Console::lireEntier("\nVotre choix : ", 0, 7);
+    return Console::lireEntier("\nVotre choix : ", 0, 6);
 }

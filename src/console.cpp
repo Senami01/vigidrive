@@ -55,20 +55,17 @@ string Console::completer(const string& texte, int taille, const string& motif) 
 }
 
 void Console::cadre(const string& titre, const vector<string>& lignes, int taille) {
-    const string bord = couleur(Couleur::Cyan);
     int reste = taille - largeur(titre) - 2;
     int gauche = reste / 2;
 
-    cout << bord << "┌" << repeter("─", gauche) << " " << reset()
-         << gras() << titre << reset()
-         << bord << " " << repeter("─", reste - gauche) << "┐" << reset() << "\n";
+    cout << "┌" << repeter("─", gauche) << " " << gras() << titre << reset() << " "
+         << repeter("─", reste - gauche) << "┐\n";
 
     for (const auto& ligne : lignes) {
-        cout << bord << "│" << reset() << " " << completer(ligne, taille - 2) << " "
-             << bord << "│" << reset() << "\n";
+        cout << "│ " << completer(ligne, taille - 2) << " │\n";
     }
 
-    cout << bord << "└" << repeter("─", taille) << "┘" << reset() << "\n";
+    cout << "└" << repeter("─", taille) << "┘\n";
 }
 
 string Console::barre(int valeur, int max, int taille) {
