@@ -18,27 +18,29 @@ function niveau(score) {
     <table>
       <thead>
         <tr>
-          <th>N°</th>
+          <th>Trajet</th>
           <th>Départ</th>
           <th class="nombre">Conduite</th>
           <th class="nombre">Distance</th>
           <th>Score moyen</th>
-          <th class="nombre">Minimum</th>
+          <th class="nombre">Score le plus bas</th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="t in trajets" :key="t.numero">
-          <td class="chiffre">{{ t.numero }}</td>
+          <td class="numero chiffre">n°{{ t.numero }}</td>
           <td>{{ dateCourte(t.date_debut) }}</td>
           <td class="nombre chiffre">{{ duree(t.minutes) }}</td>
           <td class="nombre chiffre">{{ Math.round(t.distance_km) }} km</td>
           <td>
             <div class="score">
-              <span class="chiffre">{{ t.score_moyen }}</span>
               <span class="barre"><span :class="niveau(t.score_moyen)" :style="{ width: `${t.score_moyen}%` }"></span></span>
+              <span class="chiffre">{{ t.score_moyen }}</span>
             </div>
           </td>
-          <td class="nombre chiffre" :class="`texte-${niveau(t.score_min)}`">{{ t.score_min }}</td>
+          <td class="nombre chiffre">
+            <span class="minimum" :class="niveau(t.score_min)">{{ t.score_min }}</span>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -53,8 +55,8 @@ function niveau(score) {
 table {
   width: 100%;
   border-collapse: collapse;
+  min-width: 560px;
   font-size: 14px;
-  min-width: 480px;
 }
 
 th {
@@ -62,14 +64,19 @@ th {
   font-size: 12px;
   font-weight: 600;
   color: var(--discret);
-  padding: 0 12px 10px 0;
+  padding: 0 16px 12px 0;
 }
 
 td {
-  padding: 11px 12px 11px 0;
+  padding: 13px 16px 13px 0;
   border-top: 1px solid var(--trait);
-  color: var(--encre);
+  color: var(--texte);
   white-space: nowrap;
+}
+
+.numero {
+  color: var(--encre);
+  font-weight: 700;
 }
 
 .nombre {
@@ -79,19 +86,16 @@ td {
 .score {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.score .chiffre {
-  width: 22px;
+  gap: 12px;
+  color: var(--encre);
+  font-weight: 600;
 }
 
 .barre {
-  flex: 1;
-  max-width: 120px;
+  width: 110px;
   height: 6px;
   border-radius: 3px;
-  background: var(--trait);
+  background: var(--piste);
   overflow: hidden;
 }
 
@@ -101,11 +105,15 @@ td {
   border-radius: 3px;
 }
 
-.vigilant { background: var(--vigilant); }
-.attention { background: var(--attention); }
-.pause { background: var(--pause); }
+.barre .vigilant { background: var(--vigilant); }
+.barre .attention { background: var(--attention); }
+.barre .pause { background: var(--pause); }
 
-.texte-vigilant { color: var(--vigilant); }
-.texte-attention { color: var(--attention); }
-.texte-pause { color: var(--pause); font-weight: 700; }
+.minimum {
+  font-weight: 700;
+}
+
+.minimum.vigilant { color: var(--vigilant); }
+.minimum.attention { color: var(--attention); }
+.minimum.pause { color: var(--pause); }
 </style>
