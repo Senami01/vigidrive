@@ -49,7 +49,7 @@ L'option **6. Synchroniser** du boîtier enchaîne `sync.js` puis `export.js` : 
 | Base locale | SQLite |
 | Synchronisation | Node.js 22 (`better-sqlite3`, `pg`) |
 | Base centrale | PostgreSQL 16 (Docker) |
-| Tableau de bord | Vue.js 3, Vite, Chart.js, police Plus Jakarta Sans |
+| Tableau de bord | Vue.js 3, Vite, Chart.js, police Montserrat |
 | Hébergement | GitHub Pages (GitHub Actions) |
 
 ## Prérequis
@@ -171,7 +171,7 @@ npm run dev
 
 Puis ouvrir http://localhost:5173/vigidrive/
 
-Le tableau de bord affiche le dernier trajet synchronisé : jauge de vigilance, temps de conduite sans pause, alertes, temps de réaction moyen, courbe du score avec les seuils, dernières alertes, liste des trajets et temps de réaction selon l'heure.
+Le tableau de bord affiche le dernier trajet synchronisé : compteur de vigilance, temps de conduite sans pause, temps de réaction moyen, alertes et distance, courbe du score avec les zones Vigilant / Attention / Pause conseillée, détail des tests de réaction, dernières alertes et historique des trajets.
 
 **Mise en ligne**
 
