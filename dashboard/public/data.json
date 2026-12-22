@@ -1,0 +1,725 @@
+{
+  "genere_le": "2026-12-22T12:50:28.150Z",
+  "boitier": "VD-001",
+  "reglages": {
+    "seuil_attention": 70,
+    "seuil_pause": 40,
+    "pause_max_minutes": 120
+  },
+  "dernier_trajet": {
+    "numero": 5,
+    "conducteur": "Martinez",
+    "date_debut": "2026-12-22T13:49:15",
+    "date_fin": "2026-12-22T16:34:15",
+    "distance_km": 236.6,
+    "duree_conduite_minutes": 150,
+    "score_actuel": 85,
+    "niveau": "vigilant",
+    "minutes_sans_pause": 24,
+    "nb_alertes": 7,
+    "nb_pauses_conseillees": 2,
+    "nb_pauses_prises": 1,
+    "reaction_moyenne_ms": 669,
+    "nb_tests_reaction": 5,
+    "courbe": [
+      {
+        "minute": 1,
+        "score": 100
+      },
+      {
+        "minute": 2,
+        "score": 100
+      },
+      {
+        "minute": 3,
+        "score": 100
+      },
+      {
+        "minute": 4,
+        "score": 100
+      },
+      {
+        "minute": 5,
+        "score": 100
+      },
+      {
+        "minute": 6,
+        "score": 100
+      },
+      {
+        "minute": 7,
+        "score": 100
+      },
+      {
+        "minute": 8,
+        "score": 100
+      },
+      {
+        "minute": 9,
+        "score": 100
+      },
+      {
+        "minute": 10,
+        "score": 100
+      },
+      {
+        "minute": 11,
+        "score": 100
+      },
+      {
+        "minute": 12,
+        "score": 100
+      },
+      {
+        "minute": 13,
+        "score": 100
+      },
+      {
+        "minute": 14,
+        "score": 100
+      },
+      {
+        "minute": 15,
+        "score": 100
+      },
+      {
+        "minute": 16,
+        "score": 100
+      },
+      {
+        "minute": 17,
+        "score": 100
+      },
+      {
+        "minute": 18,
+        "score": 100
+      },
+      {
+        "minute": 19,
+        "score": 100
+      },
+      {
+        "minute": 20,
+        "score": 100
+      },
+      {
+        "minute": 21,
+        "score": 100
+      },
+      {
+        "minute": 22,
+        "score": 100
+      },
+      {
+        "minute": 23,
+        "score": 100
+      },
+      {
+        "minute": 24,
+        "score": 100
+      },
+      {
+        "minute": 25,
+        "score": 100
+      },
+      {
+        "minute": 26,
+        "score": 100
+      },
+      {
+        "minute": 27,
+        "score": 100
+      },
+      {
+        "minute": 28,
+        "score": 100
+      },
+      {
+        "minute": 29,
+        "score": 100
+      },
+      {
+        "minute": 30,
+        "score": 90
+      },
+      {
+        "minute": 31,
+        "score": 90
+      },
+      {
+        "minute": 32,
+        "score": 90
+      },
+      {
+        "minute": 33,
+        "score": 90
+      },
+      {
+        "minute": 34,
+        "score": 90
+      },
+      {
+        "minute": 35,
+        "score": 90
+      },
+      {
+        "minute": 36,
+        "score": 90
+      },
+      {
+        "minute": 37,
+        "score": 90
+      },
+      {
+        "minute": 38,
+        "score": 90
+      },
+      {
+        "minute": 39,
+        "score": 90
+      },
+      {
+        "minute": 40,
+        "score": 90
+      },
+      {
+        "minute": 41,
+        "score": 90
+      },
+      {
+        "minute": 42,
+        "score": 90
+      },
+      {
+        "minute": 43,
+        "score": 90
+      },
+      {
+        "minute": 44,
+        "score": 90
+      },
+      {
+        "minute": 45,
+        "score": 85
+      },
+      {
+        "minute": 46,
+        "score": 85
+      },
+      {
+        "minute": 47,
+        "score": 85
+      },
+      {
+        "minute": 48,
+        "score": 85
+      },
+      {
+        "minute": 49,
+        "score": 85
+      },
+      {
+        "minute": 50,
+        "score": 85
+      },
+      {
+        "minute": 51,
+        "score": 80
+      },
+      {
+        "minute": 52,
+        "score": 80
+      },
+      {
+        "minute": 53,
+        "score": 80
+      },
+      {
+        "minute": 54,
+        "score": 80
+      },
+      {
+        "minute": 55,
+        "score": 80
+      },
+      {
+        "minute": 56,
+        "score": 80
+      },
+      {
+        "minute": 57,
+        "score": 80
+      },
+      {
+        "minute": 58,
+        "score": 80
+      },
+      {
+        "minute": 59,
+        "score": 80
+      },
+      {
+        "minute": 60,
+        "score": 65
+      },
+      {
+        "minute": 61,
+        "score": 65
+      },
+      {
+        "minute": 62,
+        "score": 65
+      },
+      {
+        "minute": 63,
+        "score": 65
+      },
+      {
+        "minute": 64,
+        "score": 65
+      },
+      {
+        "minute": 65,
+        "score": 60
+      },
+      {
+        "minute": 66,
+        "score": 65
+      },
+      {
+        "minute": 67,
+        "score": 65
+      },
+      {
+        "minute": 68,
+        "score": 65
+      },
+      {
+        "minute": 69,
+        "score": 65
+      },
+      {
+        "minute": 70,
+        "score": 65
+      },
+      {
+        "minute": 71,
+        "score": 65
+      },
+      {
+        "minute": 72,
+        "score": 65
+      },
+      {
+        "minute": 73,
+        "score": 65
+      },
+      {
+        "minute": 74,
+        "score": 65
+      },
+      {
+        "minute": 75,
+        "score": 65
+      },
+      {
+        "minute": 76,
+        "score": 65
+      },
+      {
+        "minute": 77,
+        "score": 65
+      },
+      {
+        "minute": 78,
+        "score": 65
+      },
+      {
+        "minute": 79,
+        "score": 65
+      },
+      {
+        "minute": 80,
+        "score": 70
+      },
+      {
+        "minute": 81,
+        "score": 70
+      },
+      {
+        "minute": 82,
+        "score": 70
+      },
+      {
+        "minute": 83,
+        "score": 65
+      },
+      {
+        "minute": 84,
+        "score": 65
+      },
+      {
+        "minute": 85,
+        "score": 60
+      },
+      {
+        "minute": 86,
+        "score": 60
+      },
+      {
+        "minute": 87,
+        "score": 55
+      },
+      {
+        "minute": 88,
+        "score": 55
+      },
+      {
+        "minute": 89,
+        "score": 55
+      },
+      {
+        "minute": 90,
+        "score": 45
+      },
+      {
+        "minute": 91,
+        "score": 45
+      },
+      {
+        "minute": 92,
+        "score": 45
+      },
+      {
+        "minute": 93,
+        "score": 40
+      },
+      {
+        "minute": 94,
+        "score": 40
+      },
+      {
+        "minute": 95,
+        "score": 40
+      },
+      {
+        "minute": 96,
+        "score": 35
+      },
+      {
+        "minute": 97,
+        "score": 35
+      },
+      {
+        "minute": 98,
+        "score": 40
+      },
+      {
+        "minute": 99,
+        "score": 40
+      },
+      {
+        "minute": 100,
+        "score": 40
+      },
+      {
+        "minute": 101,
+        "score": 35
+      },
+      {
+        "minute": 102,
+        "score": 40
+      },
+      {
+        "minute": 103,
+        "score": 40
+      },
+      {
+        "minute": 104,
+        "score": 40
+      },
+      {
+        "minute": 105,
+        "score": 40
+      },
+      {
+        "minute": 106,
+        "score": 40
+      },
+      {
+        "minute": 107,
+        "score": 35
+      },
+      {
+        "minute": 108,
+        "score": 35
+      },
+      {
+        "minute": 109,
+        "score": 35
+      },
+      {
+        "minute": 110,
+        "score": 35
+      },
+      {
+        "minute": 111,
+        "score": 35
+      },
+      {
+        "minute": 112,
+        "score": 35
+      },
+      {
+        "minute": 113,
+        "score": 30
+      },
+      {
+        "minute": 114,
+        "score": 25
+      },
+      {
+        "minute": 115,
+        "score": 30
+      },
+      {
+        "minute": 116,
+        "score": 30
+      },
+      {
+        "minute": 117,
+        "score": 25
+      },
+      {
+        "minute": 118,
+        "score": 25
+      },
+      {
+        "minute": 119,
+        "score": 25
+      },
+      {
+        "minute": 120,
+        "score": 15
+      },
+      {
+        "minute": 121,
+        "score": 15
+      },
+      {
+        "minute": 122,
+        "score": 20
+      },
+      {
+        "minute": 123,
+        "score": 25
+      },
+      {
+        "minute": 124,
+        "score": 25
+      },
+      {
+        "minute": 125,
+        "score": 20
+      },
+      {
+        "minute": 126,
+        "score": 25
+      },
+      {
+        "minute": 127,
+        "score": 90
+      },
+      {
+        "minute": 128,
+        "score": 90
+      },
+      {
+        "minute": 129,
+        "score": 90
+      },
+      {
+        "minute": 130,
+        "score": 90
+      },
+      {
+        "minute": 131,
+        "score": 90
+      },
+      {
+        "minute": 132,
+        "score": 90
+      },
+      {
+        "minute": 133,
+        "score": 90
+      },
+      {
+        "minute": 134,
+        "score": 90
+      },
+      {
+        "minute": 135,
+        "score": 90
+      },
+      {
+        "minute": 136,
+        "score": 90
+      },
+      {
+        "minute": 137,
+        "score": 90
+      },
+      {
+        "minute": 138,
+        "score": 90
+      },
+      {
+        "minute": 139,
+        "score": 90
+      },
+      {
+        "minute": 140,
+        "score": 90
+      },
+      {
+        "minute": 141,
+        "score": 90
+      },
+      {
+        "minute": 142,
+        "score": 90
+      },
+      {
+        "minute": 143,
+        "score": 90
+      },
+      {
+        "minute": 144,
+        "score": 85
+      },
+      {
+        "minute": 145,
+        "score": 85
+      },
+      {
+        "minute": 146,
+        "score": 85
+      },
+      {
+        "minute": 147,
+        "score": 85
+      },
+      {
+        "minute": 148,
+        "score": 85
+      },
+      {
+        "minute": 149,
+        "score": 85
+      },
+      {
+        "minute": 150,
+        "score": 85
+      }
+    ],
+    "alertes": [
+      {
+        "heure": "16:34",
+        "niveau": "attention",
+        "message": "Réaction lente (0,66 s)"
+      },
+      {
+        "heure": "15:55",
+        "niveau": "pause_prise",
+        "message": "Pause de 15 min prise"
+      },
+      {
+        "heure": "15:49",
+        "niveau": "pause",
+        "message": "Conduite de plus de 2 h 00 sans pause"
+      },
+      {
+        "heure": "15:49",
+        "niveau": "attention",
+        "message": "Réaction lente (0,74 s)"
+      },
+      {
+        "heure": "15:40",
+        "niveau": "pause_ignoree",
+        "message": "Pause ignorée"
+      },
+      {
+        "heure": "15:25",
+        "niveau": "pause_ignoree",
+        "message": "Pause ignorée"
+      }
+    ]
+  },
+  "trajets": [
+    {
+      "numero": 5,
+      "conducteur": "Martinez",
+      "date_debut": "2026-12-22T13:49:15",
+      "distance_km": 236.6,
+      "score_moyen": 72,
+      "score_min": 15,
+      "minutes": 150
+    },
+    {
+      "numero": 4,
+      "conducteur": "Martinez",
+      "date_debut": "2026-12-22T13:47:45",
+      "distance_km": 316.6,
+      "score_moyen": 75,
+      "score_min": 25,
+      "minutes": 200
+    },
+    {
+      "numero": 3,
+      "conducteur": "Martinez",
+      "date_debut": "2026-12-22T13:47:09",
+      "distance_km": 76.5,
+      "score_moyen": 90,
+      "score_min": 75,
+      "minutes": 44
+    },
+    {
+      "numero": 2,
+      "conducteur": "Martinez",
+      "date_debut": "2026-12-22T13:47:04",
+      "distance_km": 142.5,
+      "score_moyen": 85,
+      "score_min": 55,
+      "minutes": 86
+    }
+  ],
+  "reaction_par_heure": [
+    {
+      "heure": 13,
+      "reaction_ms": 1147
+    },
+    {
+      "heure": 14,
+      "reaction_ms": 1066
+    },
+    {
+      "heure": 15,
+      "reaction_ms": 668
+    },
+    {
+      "heure": 16,
+      "reaction_ms": 728
+    },
+    {
+      "heure": 17,
+      "reaction_ms": 480
+    }
+  ],
+  "pauses_par_conducteur": [
+    {
+      "conducteur": "Martinez",
+      "pauses_conseillees": 3
+    }
+  ]
+}
