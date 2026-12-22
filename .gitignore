@@ -6,6 +6,7 @@ build/
 # Base locale SQLite
 data/*.db
 data/*.db-journal
+data/reglages.conf
 
 # Node.js
 node_modules/
