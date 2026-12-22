@@ -1,0 +1,34 @@
+sequenceDiagram
+    actor C as Conducteur
+    participant B as Boitier
+    participant T as SessionTrajet
+    participant S as Simulateur
+    participant SC as ScoreVigilance
+    participant R as TestReactionClavier
+    participant DB as Base (SQLite)
+
+    C->>B: choix 1 « Démarrer un trajet »
+    B->>T: lancer(dureeMinutes)
+    T->>DB: ajouterTrajet(trajet)
+    DB-->>T: id du trajet
+    loop chaque minute simulée
+        T->>S: lireCapteurs(minutesSansPause)
+        S-->>T: vitesse, décalage, volant
+        T->>SC: calculer(minutesSansPause, ecarts15min, reactionMs, heure)
+        SC-->>T: score et niveau
+        T->>DB: ajouterMesure(mesure)
+        opt toutes les 30 minutes
+            T->>R: lancer()
+            C->>R: appuie sur Entrée
+            R-->>T: temps en ms
+            T->>DB: ajouterTestReaction(test)
+        end
+        opt changement de niveau ou pause max atteinte
+            T->>DB: ajouterAlerte(alerte)
+            T->>C: propose une pause
+            C-->>T: accepte ou ignore
+            T->>DB: ajouterAlerte(pause_prise / pause_ignoree)
+        end
+    end
+    T->>DB: terminerTrajet(trajet)
+    T-->>B: fin du trajet
