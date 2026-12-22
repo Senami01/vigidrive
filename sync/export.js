@@ -65,6 +65,23 @@ async function dernierTrajet(client, reglages) {
     [trajet.id],
   )).rows;
 
+  // Chaque test avec la minute de conduite où il a eu lieu
+  const tests = (await client.query(
+    `SELECT to_char(t.horodatage, 'HH24:MI') AS heure, t.temps_ms, m.minutes_conduite AS minute
+     FROM tests_reaction t
+     LEFT JOIN mesures m ON m.trajet_id = t.trajet_id AND m.horodatage = t.horodatage
+     WHERE t.trajet_id = $1 ORDER BY t.horodatage`,
+    [trajet.id],
+  )).rows;
+
+  // Minutes de conduite où une pause a été prise
+  const pauses = (await client.query(
+    `SELECT m.minutes_conduite AS minute
+     FROM alertes a JOIN mesures m ON m.trajet_id = a.trajet_id AND m.horodatage = a.horodatage
+     WHERE a.trajet_id = $1 AND a.niveau = 'pause_prise' ORDER BY m.minutes_conduite`,
+    [trajet.id],
+  )).rows.map((p) => p.minute);
+
   const scoreActuel = courbe.length ? courbe.at(-1).score : 100;
 
   return {
@@ -83,6 +100,8 @@ async function dernierTrajet(client, reglages) {
     reaction_moyenne_ms: reaction.moyenne === null ? null : Number(reaction.moyenne),
     nb_tests_reaction: Number(reaction.tests),
     courbe,
+    pauses,
+    tests,
     alertes,
   };
 }

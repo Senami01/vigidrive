@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-22T12:50:28.150Z",
+  "genere_le": "2026-12-22T13:05:31.091Z",
   "boitier": "VD-001",
   "reglages": {
     "seuil_attention": 70,
@@ -9,8 +9,8 @@
   "dernier_trajet": {
     "numero": 5,
     "conducteur": "Martinez",
-    "date_debut": "2026-12-22T13:49:15",
-    "date_fin": "2026-12-22T16:34:15",
+    "date_debut": "2026-12-20T13:49:15",
+    "date_fin": "2026-12-20T16:34:15",
     "distance_km": 236.6,
     "duree_conduite_minutes": 150,
     "score_actuel": 85,
@@ -623,6 +623,36 @@
         "score": 85
       }
     ],
+    "pauses": [
+      126
+    ],
+    "tests": [
+      {
+        "heure": "14:19",
+        "temps_ms": 470,
+        "minute": 30
+      },
+      {
+        "heure": "14:49",
+        "temps_ms": 681,
+        "minute": 60
+      },
+      {
+        "heure": "15:19",
+        "temps_ms": 790,
+        "minute": 90
+      },
+      {
+        "heure": "15:49",
+        "temps_ms": 741,
+        "minute": 120
+      },
+      {
+        "heure": "16:34",
+        "temps_ms": 661,
+        "minute": 150
+      }
+    ],
     "alertes": [
       {
         "heure": "16:34",
@@ -660,7 +690,7 @@
     {
       "numero": 5,
       "conducteur": "Martinez",
-      "date_debut": "2026-12-22T13:49:15",
+      "date_debut": "2026-12-20T13:49:15",
       "distance_km": 236.6,
       "score_moyen": 72,
       "score_min": 15,
@@ -669,7 +699,7 @@
     {
       "numero": 4,
       "conducteur": "Martinez",
-      "date_debut": "2026-12-22T13:47:45",
+      "date_debut": "2026-12-20T13:47:45",
       "distance_km": 316.6,
       "score_moyen": 75,
       "score_min": 25,
@@ -678,7 +708,7 @@
     {
       "numero": 3,
       "conducteur": "Martinez",
-      "date_debut": "2026-12-22T13:47:09",
+      "date_debut": "2026-12-20T13:47:09",
       "distance_km": 76.5,
       "score_moyen": 90,
       "score_min": 75,
@@ -687,7 +717,7 @@
     {
       "numero": 2,
       "conducteur": "Martinez",
-      "date_debut": "2026-12-22T13:47:04",
+      "date_debut": "2026-12-20T13:47:04",
       "distance_km": 142.5,
       "score_moyen": 85,
       "score_min": 55,

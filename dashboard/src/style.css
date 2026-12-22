@@ -1,18 +1,19 @@
 :root {
-  /* Police : remplacer ici par Gilroy si la licence est disponible */
-  --police: 'Plus Jakarta Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --police: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
 
-  --fond: #f6f5f1;
-  --surface: #ffffff;
-  --encre: #16181d;
-  --texte: #3b3f46;
-  --discret: #868a91;
-  --trait: #e4e2db;
+  --fond: #ffffff;
+  --trait: #e2e7ef;
+  --piste: #e3e8f0;
 
-  --vigilant: #2f7d5b;
-  --attention: #c98a16;
-  --pause: #c2412d;
-  --ignore: #868a91;
+  --encre: #0f172a;
+  --texte: #334155;
+  --discret: #64748b;
+  --sourd: #94a3b8;
+
+  --accent: #0891b2;
+  --vigilant: #059669;
+  --attention: #d97706;
+  --pause: #dc2626;
 }
 
 * {
@@ -21,10 +22,12 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  background: var(--fond);
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--fond);
   color: var(--texte);
   font-family: var(--police);
@@ -36,8 +39,8 @@ body {
 h1,
 h2,
 h3 {
-  color: var(--encre);
   margin: 0;
+  color: var(--encre);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -48,4 +51,14 @@ h3 {
 
 a {
   color: inherit;
+}
+
+.carte {
+  border-radius: 20px;
+  padding: 28px;
+  background: #f4f7fb;
+}
+
+.carte-resume {
+  background: linear-gradient(135deg, #e6f6fa 0%, #eef2fb 100%);
 }
