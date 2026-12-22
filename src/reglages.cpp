@@ -3,23 +3,25 @@
 
 #include <fstream>
 
-bool Reglages::charger(const std::string& chemin) {
-    std::ifstream fichier(chemin);
+using namespace std;
+
+bool Reglages::charger(const string& chemin) {
+    ifstream fichier(chemin);
     if (!fichier) return false;
 
-    std::string ligne;
-    while (std::getline(fichier, ligne)) {
+    string ligne;
+    while (getline(fichier, ligne)) {
         auto egal = ligne.find('=');
-        if (egal == std::string::npos) continue;
+        if (egal == string::npos) continue;
 
-        std::string cle = ligne.substr(0, egal);
-        std::string valeur = ligne.substr(egal + 1);
+        string cle = ligne.substr(0, egal);
+        string valeur = ligne.substr(egal + 1);
 
         try {
             if (cle == "conducteur") conducteur = valeur;
-            else if (cle == "pause_max_minutes") pauseMaxMinutes = std::stoi(valeur);
-            else if (cle == "seuil_attention") seuilAttention = std::stoi(valeur);
-            else if (cle == "seuil_pause") seuilPause = std::stoi(valeur);
+            else if (cle == "pause_max_minutes") pauseMaxMinutes = stoi(valeur);
+            else if (cle == "seuil_attention") seuilAttention = stoi(valeur);
+            else if (cle == "seuil_pause") seuilPause = stoi(valeur);
         } catch (...) {
             // valeur illisible : on garde celle par défaut
         }
@@ -27,8 +29,8 @@ bool Reglages::charger(const std::string& chemin) {
     return true;
 }
 
-bool Reglages::sauvegarder(const std::string& chemin) const {
-    std::ofstream fichier(chemin);
+bool Reglages::sauvegarder(const string& chemin) const {
+    ofstream fichier(chemin);
     if (!fichier) return false;
 
     fichier << "conducteur=" << conducteur << "\n"
@@ -43,16 +45,16 @@ void Reglages::modifier() {
         Console::effacer();
         Console::cadre("RÉGLAGES", {
             "1. Nom du conducteur ...... " + conducteur,
-            "2. Pause max sans arrêt ... " + std::to_string(pauseMaxMinutes) + " min",
-            "3. Seuil « Attention » .... " + std::to_string(seuilAttention),
-            "4. Seuil « Pause » ........ " + std::to_string(seuilPause),
+            "2. Pause max sans arrêt ... " + to_string(pauseMaxMinutes) + " min",
+            "3. Seuil « Attention » .... " + to_string(seuilAttention),
+            "4. Seuil « Pause » ........ " + to_string(seuilPause),
             "",
             Console::couleur(Couleur::Gris) + "0. Retour au menu" + Console::reset()
         }, 42);
 
         switch (Console::lireEntier("\nVotre choix : ", 0, 4)) {
             case 1: {
-                std::string nom = Console::lireLigne("Nouveau nom : ");
+                string nom = Console::lireLigne("Nouveau nom : ");
                 if (!nom.empty()) conducteur = nom;
                 break;
             }
@@ -61,11 +63,11 @@ void Reglages::modifier() {
                 break;
             case 3:
                 seuilAttention = Console::lireEntier(
-                    "Seuil Attention (" + std::to_string(seuilPause + 1) + " à 95) : ", seuilPause + 1, 95);
+                    "Seuil Attention (" + to_string(seuilPause + 1) + " à 95) : ", seuilPause + 1, 95);
                 break;
             case 4:
                 seuilPause = Console::lireEntier(
-                    "Seuil Pause (5 à " + std::to_string(seuilAttention - 1) + ") : ", 5, seuilAttention - 1);
+                    "Seuil Pause (5 à " + to_string(seuilAttention - 1) + ") : ", 5, seuilAttention - 1);
                 break;
             default:
                 return;
