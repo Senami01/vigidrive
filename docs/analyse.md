@@ -51,7 +51,7 @@ Le projet démontre une chaîne de données complète :
 | BF-07 | Consulter les alertes et les pauses prises ou ignorées | 4 |
 | BF-08 | Modifier les réglages (pause max, seuils, nom du conducteur) | 5 |
 | BF-09 | Synchroniser les nouvelles données vers PostgreSQL sans doublon | 6 |
-| BF-10 | Exporter les analyses en `data.json` pour le tableau de bord | 7 |
+| BF-10 | Exporter les analyses en `data.json` pour le tableau de bord (juste après la synchronisation) | 6 |
 | BF-11 | Éteindre proprement (fermeture de la base) | 0 |
 | BF-12 | Afficher le tableau de bord en ligne (jauge, indicateurs, courbe, alertes) | — |
 
@@ -78,7 +78,7 @@ Le projet démontre une chaîne de données complète :
 | Export | Node.js | `sync/export.js` |
 | Tableau de bord | Vue 3, Vite, Chart.js | `dashboard/` |
 
-Le boîtier lance les scripts Node.js avec `std::system()` (options 6 et 7) et lit le nombre de lignes envoyées sur leur sortie standard.
+L'option 6 du boîtier lance `sync.js` puis `export.js` avec `popen()` et lit le nombre de lignes envoyées sur leur sortie standard.
 
 ## 6. Cas d'utilisation
 
@@ -91,7 +91,7 @@ Le boîtier lance les scripts Node.js avec `std::system()` (options 6 et 7) et l
 | CU-05 Consulter les alertes | Conducteur | Alertes et pauses, du plus récent au plus ancien |
 | CU-06 Modifier les réglages | Conducteur | Pause max, seuils, nom |
 | CU-07 Synchroniser | Conducteur | Envoie les nouvelles données vers PostgreSQL |
-| CU-08 Exporter | Conducteur | Génère `dashboard/public/data.json` |
+| CU-08 Exporter | Système | Génère `dashboard/public/data.json` à la fin de chaque synchronisation |
 | CU-09 Consulter le tableau de bord | Gestionnaire | Page web en ligne |
 
 ## 7. Règles métier
@@ -132,7 +132,7 @@ Les seuils 70 et 40 se modifient dans les réglages.
 
 ### 7.3 Alertes et pauses
 
-Une alerte n'est enregistrée qu'au **changement** d'état, pour ne pas répéter la même alerte chaque minute.
+Les alertes « Attention » et « Pause » ne sont enregistrées qu'**une fois par épisode de fatigue** : elles redeviennent possibles après une pause prise. On évite ainsi de répéter la même alerte quand le score oscille autour d'un seuil.
 
 | Déclencheur | Niveau enregistré | Message |
 |---|---|---|
