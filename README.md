@@ -29,13 +29,13 @@ Les données suivent une chaîne complète : **boîtier C++ → SQLite → synch
 
 | Partie | État |
 |---|---|
-| Démarrage, autotest et menu | ✅ Disponible |
-| Test de réaction | ✅ Disponible |
-| Réglages du conducteur | ✅ Disponible |
-| Trajet simulé, score et alertes | 🚧 En cours |
-| Base locale SQLite | 🚧 En cours |
-| Synchronisation PostgreSQL | ⏳ À venir |
-| Tableau de bord Vue.js | ⏳ À venir |
+| Démarrage, autotest et menu | Disponible |
+| Test de réaction | Disponible |
+| Réglages du conducteur | Disponible |
+| Trajet simulé, score et alertes | Disponible |
+| Base locale SQLite | Disponible |
+| Synchronisation PostgreSQL | À venir |
+| Tableau de bord Vue.js | À venir |
 
 ## Technologies
 
@@ -88,7 +88,7 @@ cmake --build build
 ./build/vigidrive
 ```
 
-Le boîtier crée tout seul le dossier `data/` au premier démarrage. Les réglages y sont enregistrés dans `data/reglages.conf`.
+Le boîtier doit être lancé depuis la racine du projet : il lit le schéma de la base dans `sql/schema_sqlite.sql`. Au premier démarrage, il crée tout seul le dossier `data/` avec la base `data/vigidrive.db` et le fichier de réglages `data/reglages.conf`.
 
 Sans CMake, on peut aussi compiler directement avec g++ :
 
@@ -102,10 +102,10 @@ Au démarrage, le boîtier affiche son écran d'accueil, vérifie ses capteurs, 
 
 | Option | Rôle |
 |---|---|
-| **1. Démarrer un trajet** | Simule la conduite minute par minute et affiche le score en direct *(en cours)* |
+| **1. Démarrer un trajet** | Simule la conduite minute par minute et affiche le score en direct |
 | **2. Test de réaction** | Un signal apparaît après 2 à 5 secondes : appuyez sur Entrée le plus vite possible |
-| **3. Historique des trajets** | Durée, distance, score moyen et minimal *(en cours)* |
-| **4. Alertes et pauses** | Alertes déclenchées, pauses prises ou ignorées *(en cours)* |
+| **3. Historique des trajets** | Durée, distance, score moyen et minimal |
+| **4. Alertes et pauses** | Alertes déclenchées, pauses prises ou ignorées |
 | **5. Réglages** | Nom du conducteur, durée maximale sans pause, seuils du score |
 | **6. Synchroniser** | Envoie les nouvelles données vers PostgreSQL *(à venir)* |
 | **7. Exporter** | Crée le fichier `data.json` du tableau de bord *(à venir)* |
