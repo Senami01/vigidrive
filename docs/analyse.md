@@ -60,7 +60,7 @@ Le projet démontre une chaîne de données complète :
 | Code | Besoin |
 |---|---|
 | BNF-01 | C++17, compilation avec CMake, sous Linux |
-| BNF-02 | Interface console lisible : couleurs ANSI, cadres, barre de progression |
+| BNF-02 | Interface console lisible : couleurs ANSI, titres en gras, barre de progression, sans cadres |
 | BNF-03 | Base locale sans serveur (un seul fichier SQLite) |
 | BNF-04 | Synchronisation incrémentale et idempotente (relancer ne crée aucun doublon) |
 | BNF-05 | Tableau de bord statique, hébergé sur GitHub Pages, sans API |
@@ -213,7 +213,7 @@ Source : [`classes.mmd`](diagrammes/sources/classes.mmd) · Version modifiable :
 |---|---|---|
 | `Boitier` | `boitier.cpp` | Démarrage, autotest, boucle du menu, arrêt propre |
 | `Menu` | `menu.cpp` | Affiche le menu principal et lit le choix |
-| `Console` | `console.cpp` | Couleurs ANSI, cadres, barres, effacement de l'écran |
+| `Console` | `console.cpp` | Couleurs ANSI, titres, barres, effacement de l'écran |
 | `Reglages` | `reglages.cpp` | Paramètres, chargés et enregistrés dans `data/reglages.conf` |
 | `Base` | `base.cpp` | Accès SQLite : création des tables, insertions, requêtes |
 | `SessionTrajet` | `trajet.cpp` | Déroulement d'un trajet minute par minute |
