@@ -39,3 +39,11 @@ export const libellesAlerte = {
   pause_prise: 'Pause prise',
   pause_ignoree: 'Pause ignorée',
 };
+
+// "2026-12-20T13:49:00" -> "20 décembre 2026 : 13 h 49"
+export function dateTrajet(iso) {
+  const date = new Date(iso);
+  const jour = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  return `${jour} : ${date.getHours()}\u00a0h\u00a0${minutes}`;
+}
