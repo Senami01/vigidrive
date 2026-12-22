@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor C as Conducteur
+    participant B as Boitier
+    participant N as sync.js
+    participant L as SQLite
+    participant P as PostgreSQL
+
+    C->>B: choix 6 « Synchroniser »
+    B->>N: std::system("node sync/sync.js")
+    N->>L: SELECT trajets terminés WHERE synchronise = 0
+    L-->>N: trajets + mesures, tests, alertes
+    N->>P: BEGIN
+    loop chaque trajet
+        N->>P: INSERT trajet ON CONFLICT DO NOTHING
+        N->>P: INSERT mesures, tests, alertes ON CONFLICT DO NOTHING
+    end
+    N->>P: COMMIT
+    N->>L: UPDATE trajets SET synchronise = 1
+    N->>P: INSERT tests hors trajet (id_local > dernier reçu)
+    N-->>B: « LIGNES_ENVOYEES=42 »
+    B-->>C: 42 lignes envoyées

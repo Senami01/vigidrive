@@ -1,0 +1,182 @@
+classDiagram
+    direction TB
+
+    class Boitier {
+        -Base base
+        -Reglages reglages
+        -Menu menu
+        +demarrer() void
+        -autotest() bool
+        -boucle() void
+        -eteindre() void
+    }
+
+    class Menu {
+        +afficher() void
+        +lireChoix() int
+    }
+
+    class Console {
+        <<utilitaire>>
+        +effacer()$ void
+        +couleur(Couleur c)$ string
+        +bloc(string titre, vector~string~ lignes)$ void
+        +barre(int valeur, int max, int largeur)$ string
+    }
+
+    class Reglages {
+        +string conducteur
+        +int pauseMaxMinutes = 120
+        +int seuilAttention = 70
+        +int seuilPause = 40
+        +charger(string chemin) bool
+        +sauvegarder(string chemin) bool
+        +modifier() void
+    }
+
+    class Base {
+        -sqlite3* db
+        +ouvrir(string chemin) bool
+        +fermer() void
+        +creerTables() bool
+        +ajouterTrajet(Trajet& t) int
+        +terminerTrajet(const Trajet& t) void
+        +ajouterMesure(const Mesure& m) void
+        +ajouterTestReaction(const TestReaction& r) void
+        +ajouterAlerte(const Alerte& a) void
+        +historique() vector~ResumeTrajet~
+        +alertes() vector~Alerte~
+    }
+
+    class SessionTrajet {
+        -Base& base
+        -const Reglages& reglages
+        -Trajet trajet
+        -Simulateur simulateur
+        -ScoreVigilance score
+        -TestReactionClavier testReaction
+        -int minutesSansPause
+        -deque~bool~ ecartsRecents
+        -int dernierTempsReactionMs
+        -Niveau niveauPrecedent
+        +lancer(int dureeMinutes) void
+        -minuteSuivante() void
+        -verifierAlertes(int score) void
+        -proposerPause() void
+        -afficherTableau(int score) void
+    }
+
+    class Simulateur {
+        -mt19937 generateur
+        +lireCapteurs(int minutesSansPause) LectureCapteurs
+        +estUnEcart(const LectureCapteurs& l) bool
+    }
+
+    class ScoreVigilance {
+        -const Reglages& reglages
+        +calculer(int minutesSansPause, int ecarts15min, int reactionMs, int heure) int
+        +niveau(int score) Niveau
+        +message(Niveau n) string
+    }
+
+    class TestReactionClavier {
+        -mt19937 generateur
+        +lancer() int
+        +appreciation(int tempsMs)$ string
+    }
+
+    class Synchronisation {
+        +synchroniser() int
+        +exporter() bool
+        -executer(string commande) string
+    }
+
+    class Niveau {
+        <<enumeration>>
+        VIGILANT
+        ATTENTION
+        PAUSE
+    }
+
+    class LectureCapteurs {
+        <<struct>>
+        +double vitesseKmh
+        +double decalageCm
+        +double correctionVolantDeg
+    }
+
+    class Trajet {
+        <<struct>>
+        +int id
+        +string conducteur
+        +string dateDebut
+        +string dateFin
+        +double distanceKm
+        +bool synchronise
+    }
+
+    class Mesure {
+        <<struct>>
+        +int id
+        +int trajetId
+        +string horodatage
+        +int minutesConduite
+        +int ecartsVoie
+        +int score
+    }
+
+    class TestReaction {
+        <<struct>>
+        +int id
+        +optional~int~ trajetId
+        +string horodatage
+        +int tempsMs
+    }
+
+    class Alerte {
+        <<struct>>
+        +int id
+        +int trajetId
+        +string horodatage
+        +string niveau
+        +string message
+    }
+
+    class ResumeTrajet {
+        <<struct>>
+        +int id
+        +string dateDebut
+        +int dureeMinutes
+        +double distanceKm
+        +int scoreMoyen
+        +int scoreMin
+        +int nbPauses
+    }
+
+    Boitier *-- Base
+    Boitier *-- Reglages
+    Boitier *-- Menu
+    Boitier ..> SessionTrajet : crée
+    Boitier ..> TestReactionClavier : option 2
+    Boitier ..> Synchronisation : options 6 et 7
+
+    SessionTrajet *-- Simulateur
+    SessionTrajet *-- ScoreVigilance
+    SessionTrajet *-- TestReactionClavier
+    SessionTrajet --> Base : enregistre
+    SessionTrajet --> Reglages : lit
+    SessionTrajet *-- Trajet
+
+    Simulateur ..> LectureCapteurs
+    ScoreVigilance ..> Niveau
+    ScoreVigilance --> Reglages : seuils
+
+    Base ..> Trajet
+    Base ..> Mesure
+    Base ..> TestReaction
+    Base ..> Alerte
+    Base ..> ResumeTrajet
+
+    Trajet "1" -- "0..*" Mesure
+    Trajet "1" -- "0..*" Alerte
+    Trajet "0..1" -- "0..*" TestReaction

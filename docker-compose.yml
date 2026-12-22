@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vigidrive-postgres
+    environment:
+      POSTGRES_USER: vigidrive
+      POSTGRES_PASSWORD: vigidrive
+      POSTGRES_DB: vigidrive
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - vigidrive-data:/var/lib/postgresql/data
+      - ./sql/schema_postgres.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vigidrive -d vigidrive"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  vigidrive-data:
