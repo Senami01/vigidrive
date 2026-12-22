@@ -43,14 +43,14 @@ bool Reglages::sauvegarder(const string& chemin) const {
 void Reglages::modifier() {
     while (true) {
         Console::effacer();
-        Console::cadre("RÉGLAGES", {
+        Console::bloc("RÉGLAGES", {
             "1. Nom du conducteur ...... " + conducteur,
             "2. Pause max sans arrêt ... " + to_string(pauseMaxMinutes) + " min",
             "3. Seuil « Attention » .... " + to_string(seuilAttention),
             "4. Seuil « Pause » ........ " + to_string(seuilPause),
             "",
             Console::couleur(Couleur::Gris) + "0. Retour au menu" + Console::reset()
-        }, 42);
+        });
 
         switch (Console::lireEntier("\nVotre choix : ", 0, 4)) {
             case 1: {

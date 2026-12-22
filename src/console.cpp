@@ -54,18 +54,12 @@ string Console::completer(const string& texte, int taille, const string& motif) 
     return texte + repeter(motif, taille - largeur(texte));
 }
 
-void Console::cadre(const string& titre, const vector<string>& lignes, int taille) {
-    int reste = taille - largeur(titre) - 2;
-    int gauche = reste / 2;
-
-    cout << "┌" << repeter("─", gauche) << " " << gras() << titre << reset() << " "
-         << repeter("─", reste - gauche) << "┐\n";
-
+// Un titre en gras suivi de ses lignes, sans cadre autour
+void Console::bloc(const string& titre, const vector<string>& lignes) {
+    cout << gras() << titre << reset() << "\n\n";
     for (const auto& ligne : lignes) {
-        cout << "│ " << completer(ligne, taille - 2) << " │\n";
+        cout << "  " << ligne << "\n";
     }
-
-    cout << "└" << repeter("─", taille) << "┘\n";
 }
 
 string Console::barre(int valeur, int max, int taille) {

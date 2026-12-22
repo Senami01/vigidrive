@@ -3,15 +3,15 @@
 
 void Menu::afficher() const {
     Console::effacer();
-    Console::cadre("MENU PRINCIPAL", {
-        Console::gras() + "1. Démarrer un trajet" + Console::reset(),
+    Console::bloc("MENU PRINCIPAL", {
+        "1. Démarrer un trajet",
         "2. Test de réaction",
         "3. Historique des trajets",
         "4. Alertes et pauses",
         "5. Réglages",
         "6. Synchroniser",
         "0. Éteindre"
-    }, 34);
+    });
 }
 
 int Menu::lireChoix() const {

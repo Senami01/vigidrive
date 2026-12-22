@@ -17,7 +17,7 @@ public:
     static int largeur(const std::string& texte);
     static std::string repeter(const std::string& motif, int fois);
     static std::string completer(const std::string& texte, int taille, const std::string& motif = " ");
-    static void cadre(const std::string& titre, const std::vector<std::string>& lignes, int taille);
+    static void bloc(const std::string& titre, const std::vector<std::string>& lignes);
     static std::string barre(int valeur, int max, int taille);
     static std::string secondes(int ms);
 

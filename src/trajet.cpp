@@ -232,7 +232,7 @@ void SessionTrajet::afficherBilan() const {
     int scoreMoyen = minutesConduite > 0 ? sommeScores / minutesConduite : 0;
 
     Console::effacer();
-    Console::cadre("TRAJET n°" + to_string(trajet.id) + " TERMINÉ", {
+    Console::bloc("TRAJET n°" + to_string(trajet.id) + " TERMINÉ", {
         "Durée de conduite ... " + horaire(minutesConduite),
         "Distance ............ " + to_string(static_cast<int>(trajet.distanceKm)) + " km",
         "Score moyen ......... " + to_string(scoreMoyen) + " / 100",
@@ -241,7 +241,7 @@ void SessionTrajet::afficherBilan() const {
         "Pauses prises ....... " + to_string(nbPauses),
         "",
         Console::couleur(Couleur::Gris) + "Trajet enregistré dans la base" + Console::reset()
-    }, 40);
+    });
 }
 
 int SessionTrajet::ecarts15min() const {
