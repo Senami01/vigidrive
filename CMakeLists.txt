@@ -17,6 +17,7 @@ add_executable(vigidrive
     src/simulateur.cpp
     src/score.cpp
     src/trajet.cpp
+    src/synchronisation.cpp
 )
 
 target_include_directories(vigidrive PRIVATE include)
